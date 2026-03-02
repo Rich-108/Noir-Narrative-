@@ -1,0 +1,7 @@
+{
+  "name": "Noir Narratives",
+  "description": "An expert visual storyteller that analyzes images in monochrome to reveal their hidden narratives.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
