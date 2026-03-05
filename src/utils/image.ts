@@ -11,7 +11,7 @@ export function convertToGrayscale(file: File): Promise<string> {
           return;
         }
 
-        const MAX_SIZE = 1024;
+        const MAX_SIZE = 800;
         let width = img.width;
         let height = img.height;
 
@@ -47,7 +47,8 @@ export function convertToGrayscale(file: File): Promise<string> {
         ctx.putImageData(imageData, 0, 0);
         
         // Return base64 string without the prefix for the API
-        const dataUrl = canvas.toDataURL(file.type);
+        // Force JPEG and lower quality to reduce payload size
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
         const base64 = dataUrl.split(',')[1];
         resolve(base64);
       };
