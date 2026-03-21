@@ -14,8 +14,8 @@ Guidelines:
 
 export async function analyzeImage(base64Image: string, mimeType: string) {
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    throw new Error("Gemini API Key is missing");
+  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY' || apiKey === '') {
+    throw new Error("Gemini API Key is missing or not configured. Please add your GEMINI_API_KEY to the Secrets panel in AI Studio.");
   }
 
   const ai = new GoogleGenAI({ apiKey });
